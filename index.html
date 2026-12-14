@@ -607,6 +607,7 @@
       const [isListening, setIsListening] = useState(false);
       const [feedbackMsg, setFeedbackMsg] = useState("");
       const [failCount, setFailCount] = useState(0);
+      const [gachaFailCount, setGachaFailCount] = useState(0);
       const [gachaState, setGachaState] = useState(null);
       const [quizOptions, setQuizOptions] = useState([]);
       const gachaTargetRef = useRef(null);
@@ -930,6 +931,8 @@
         const newItems = { ...items, [itemKey]: (items[itemKey] || 0) + 1 };
         const coinsToSave = currentCoins !== undefined ? currentCoins : totalCoins;
         saveProgress(coinsToSave, newItems, level, exp, helpers);
+        setGachaFailCount(0);
+        setFeedbackMsg("");
         setGachaState({ phase: 'result', item, hasNextBonus });
       };
 
@@ -947,12 +950,15 @@
 
         setQuizOptions(options);
         gachaTargetRef.current = targetWord;
+        setGachaFailCount(0);
+        setFeedbackMsg("");
         rollGacha(false, true, nextCoins);
       };
 
       const handleQuizAnswer = (ans) => {
         if (ans.en === gachaTargetRef.current.en) {
           setFeedbackMsg("");
+          setGachaFailCount(0);
           setGachaState(prev => ({ ...prev, phase: 'voice' }));
         } else {
           setFeedbackMsg("ちがうよ！もういちど！");
@@ -1342,20 +1348,57 @@
                   {gachaState.phase === 'voice' && (
                     <div className="animate-fade-in-up">
                       <h3 className="text-2xl font-bold text-green-700 mb-2">大正解！🎉</h3>
-                      <p className="text-gray-600 font-bold mb-6">マイクで正しく発音できたら<span className="text-red-500">ボーナスガチャ</span>！</p>
-                      <div className="text-3xl font-bold text-gray-800 mb-6 font-note">{gachaTargetRef.current.en}</div>
+                      <p className="text-gray-600 font-bold mb-5">マイクで正しく発音できたら<span className="text-red-500">ボーナスガチャ</span>！</p>
+                      <div className="text-3xl font-bold text-gray-800 mb-2 font-note">{gachaTargetRef.current.en}</div>
+                      <div className="text-sm font-bold text-gray-500 mb-5">（{gachaTargetRef.current.ja}）</div>
                       
-                      <button
-                        onClick={() => startListening(gachaTargetRef.current.en, () => rollGacha(true, false))}
-                        disabled={isListening}
-                        className={`w-20 h-20 rounded-full shadow-lg text-3xl mb-4 ${isListening ? 'bg-red-500 animate-pulse' : 'bg-teal-500 hover:bg-teal-600'} text-white transition`}
-                      >
-                        🎤
-                      </button>
-                      <p className="font-bold text-gray-600 mb-4">{isListening ? "はなしてね..." : "マイクをおして発音！"}</p>
-                      {feedbackMsg && <p className="text-amber-600 font-bold mb-4 whitespace-pre-line text-sm">{feedbackMsg}</p>}
+                      <div className="flex items-center justify-center gap-4 flex-wrap mb-4">
+                        <button
+                          onClick={() => speak(gachaTargetRef.current.en)}
+                          className="px-5 py-3 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-bold shadow-md flex items-center gap-2 transition"
+                        >
+                          🔊 お手本を聞く
+                        </button>
 
-                      <button onClick={() => { setFeedbackMsg(""); setGachaState(null); }} className="text-gray-500 underline font-bold mt-4 block w-full bg-gray-100 py-2 rounded-lg hover:bg-gray-200">
+                        <button
+                          onClick={() =>
+                            startListening(
+                              gachaTargetRef.current.en,
+                              () => {
+                                setGachaFailCount(0);
+                                rollGacha(true, false);
+                              },
+                              () => setGachaFailCount(prev => prev + 1)
+                            )
+                          }
+                          disabled={isListening}
+                          className={`w-20 h-20 rounded-full shadow-lg text-3xl ${isListening ? 'bg-red-500 animate-pulse' : 'bg-teal-500 hover:bg-teal-600'} text-white transition flex items-center justify-center border-4 border-white`}
+                        >
+                          🎤
+                        </button>
+                      </div>
+
+                      {gachaFailCount >= 3 && (
+                        <button
+                          onClick={() => {
+                            setFeedbackMsg("");
+                            setGachaFailCount(0);
+                            rollGacha(true, false);
+                          }}
+                          className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-5 rounded-full shadow-md text-base animate-bounce mb-3"
+                        >
+                          💮 3回がんばった！（ボーナスガチャを引く！）
+                        </button>
+                      )}
+
+                      <p className="font-bold text-gray-600 text-sm mb-3">{isListening ? "🔴 はなしてね..." : "🔊でお手本を聞いて、🎤をおして発音しよう！"}</p>
+                      {feedbackMsg && (
+                        <p className={`font-bold mb-4 whitespace-pre-line ${feedbackMsg.includes("Excellent") ? "text-green-600 text-base" : "text-amber-600 text-sm"}`}>
+                          {feedbackMsg}
+                        </p>
+                      )}
+
+                      <button onClick={() => { setFeedbackMsg(""); setGachaFailCount(0); setGachaState(null); }} className="text-gray-500 underline font-bold mt-2 block w-full bg-gray-100 py-2 rounded-lg hover:bg-gray-200 text-sm">
                         スキップしてホームにもどる
                       </button>
                     </div>
