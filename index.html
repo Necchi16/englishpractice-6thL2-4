@@ -881,12 +881,32 @@
       const [feedbackMsg, setFeedbackMsg] = useState("");
       const [failCount, setFailCount] = useState(0);
       const [gachaFailCount, setGachaFailCount] = useState(0);
+      const [speechEnvError, setSpeechEnvError] = useState(false);
+      const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
       const [gachaState, setGachaState] = useState(null);
       const [quizOptions, setQuizOptions] = useState([]);
       const gachaTargetRef = useRef(null);
 
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       const synth = window.speechSynthesis;
+
+      // ネットワーク接続状態の監視
+      useEffect(() => {
+        const handleOnline = () => {
+          setIsOnline(true);
+          setSpeechEnvError(false);
+        };
+        const handleOffline = () => {
+          setIsOnline(false);
+          setSpeechEnvError(true);
+        };
+        window.addEventListener('online', handleOnline);
+        window.addEventListener('offline', handleOffline);
+        return () => {
+          window.removeEventListener('online', handleOnline);
+          window.removeEventListener('offline', handleOffline);
+        };
+      }, []);
 
       const showNotice = useCallback((msg) => {
         setNoticeBanner(msg);
@@ -1060,6 +1080,7 @@
       const goToStep = (newStep) => {
         setFeedbackMsg("");
         setFailCount(0);
+        setSpeechEnvError(false);
         setStepHistory(prev => [...prev, newStep]);
         setStep(newStep);
         window.scrollTo(0, 0);
@@ -1068,6 +1089,7 @@
       const goBack = () => {
         setFeedbackMsg("");
         setFailCount(0);
+        setSpeechEnvError(false);
         if (stepHistory.length > 1) {
           const newHistory = [...stepHistory];
           newHistory.pop();
@@ -1079,11 +1101,19 @@
         }
       };
 
-      // マイクによる英語発音チェック
+      // マイクによる英語発音チェック（マイク権限オフ・ネット切断時は失敗カウントを増やさない）
       const startListening = (targetSentence, onSuccess, onFail) => {
+        if (!navigator.onLine) {
+          setIsOnline(false);
+          setSpeechEnvError(true);
+          setIsListening(false);
+          setFeedbackMsg("⚠️ インターネットにつながっていません。ネットに接続してからもう一度🎤を押してね！");
+          return;
+        }
         if (!SpeechRecognition) {
-          setFeedbackMsg("このブラウザではマイクが使えません。ていねいにゆっくり言ってみよう！");
-          if (onFail) onFail();
+          setSpeechEnvError(true);
+          setIsListening(false);
+          setFeedbackMsg("⚠️ このブラウザでは音声入力が使えません。ChromeやSafariを使ってね！");
           return;
         }
         try {
@@ -1093,6 +1123,7 @@
           setFeedbackMsg("");
 
           recognition.onresult = (event) => {
+            setSpeechEnvError(false);
             const rawTrans = event.results[0][0].transcript;
             const normTrans = normalizeForSpeechMatch(rawTrans);
             const normTarget = normalizeForSpeechMatch(targetSentence);
@@ -1117,17 +1148,48 @@
               if (onFail) onFail();
             }
           };
-          recognition.onerror = () => {
+
+          recognition.onnomatch = () => {
+            setSpeechEnvError(false);
             setFeedbackMsg("ていねいにゆっくり言ってみよう！（もう一度🎤を押してね）");
-            setIsListening(false);
             if (onFail) onFail();
           };
+
+          recognition.onerror = (event) => {
+            const err = event && event.error ? event.error : '';
+            setIsListening(false);
+
+            if (err === 'not-allowed' || err === 'service-not-allowed') {
+              // マイク権限が拒否・オフの場合：失敗回数にカウントしない
+              setSpeechEnvError(true);
+              setFeedbackMsg("⚠️ マイクの権限がオフになっています。ブラウザの設定でマイクを「許可」にしてからもう一度🎤を押してね！");
+            } else if (err === 'audio-capture') {
+              // マイク機器が無効・見つからない場合：失敗回数にカウントしない
+              setSpeechEnvError(true);
+              setFeedbackMsg("⚠️ マイクが使えません。マイクがオンになっているか確認してからもう一度🎤を押してね！");
+            } else if (err === 'network' || !navigator.onLine) {
+              // ネット切断・通信エラーの場合：失敗回数にカウントしない
+              setSpeechEnvError(true);
+              setFeedbackMsg("⚠️ インターネットが切断されています。ネットに接続してからもう一度🎤を押してね！");
+            } else if (err === 'no-speech') {
+              // 無音の場合も発音挑戦としてカウントしない
+              setFeedbackMsg("⚠️ 声が聞こえませんでした。マイクに向かってはっきり声を出して言ってみよう！");
+            } else if (err === 'nomatch') {
+              // 音声は認識サーバーに届いたが単語一致しなかった場合のみ挑戦回数にカウント
+              setSpeechEnvError(false);
+              setFeedbackMsg("ていねいにゆっくり言ってみよう！（もう一度🎤を押してね）");
+              if (onFail) onFail();
+            } else {
+              setFeedbackMsg("⚠️ 音声入力が中断されました。もう一度🎤を押してね。");
+            }
+          };
+
           recognition.onend = () => setIsListening(false);
           recognition.start();
         } catch (e) {
-          setFeedbackMsg("ていねいにゆっくり言ってみよう！（マイクをもういちど押してね）");
+          setSpeechEnvError(true);
           setIsListening(false);
-          if (onFail) onFail();
+          setFeedbackMsg("⚠️ 音声入力を開始できませんでした。マイクの許可とネット接続を確認してね！");
         }
       };
 
@@ -1817,7 +1879,7 @@
                         </button>
                       </div>
 
-                      {gachaFailCount >= 3 && (
+                      {gachaFailCount >= 3 && !isListening && !speechEnvError && isOnline && (
                         <button
                           onClick={() => {
                             setFeedbackMsg("");
@@ -1832,7 +1894,7 @@
 
                       <p className="font-bold text-gray-600 text-sm mb-3">{isListening ? "🔴 はなしてね..." : "🔊でお手本を聞いて、🎤をおして発音しよう！"}</p>
                       {feedbackMsg && (
-                        <p className={`font-bold mb-4 whitespace-pre-line ${feedbackMsg.includes("Excellent") ? "text-green-600 text-base" : "text-amber-600 text-sm"}`}>
+                        <p className={`font-bold mb-4 whitespace-pre-line ${feedbackMsg.includes("Excellent") ? "text-green-600 text-base" : feedbackMsg.includes("⚠️") ? "text-red-600 bg-red-50 border-2 border-red-200 p-3 rounded-xl text-xs sm:text-sm" : "text-amber-600 text-sm"}`}>
                           {feedbackMsg}
                         </p>
                       )}
@@ -1949,7 +2011,7 @@
                         🎤
                       </button>
 
-                      {failCount >= 3 && (
+                      {failCount >= 3 && !isListening && !speechEnvError && isOnline && (
                         <button
                           onClick={advanceL1}
                           className="bg-green-500 hover:bg-green-600 text-white font-bold px-5 py-3 rounded-full shadow-md text-sm animate-bounce"
@@ -1963,7 +2025,7 @@
                       {isListening ? "🔴 マイクに向かって英語で答えよう..." : "審査官の質問が自動で流れるよ！聞き直したいときは「🔊 質問を聞く」、答えるときは🎤を押そう！"}
                     </p>
                     {feedbackMsg && (
-                      <p className={`mt-3 font-bold whitespace-pre-line ${feedbackMsg.includes("Excellent") ? "text-green-600 text-lg" : "text-amber-600 text-sm"}`}>
+                      <p className={`mt-3 font-bold whitespace-pre-line ${feedbackMsg.includes("Excellent") ? "text-green-600 text-lg" : feedbackMsg.includes("⚠️") ? "text-red-600 bg-red-50 border-2 border-red-200 p-3 rounded-xl text-sm" : "text-amber-600 text-sm"}`}>
                         {feedbackMsg}
                       </p>
                     )}
@@ -2126,7 +2188,7 @@
                         🎤
                       </button>
 
-                      {hasAnsweredCurrent && failCount >= 3 && (
+                      {hasAnsweredCurrent && failCount >= 3 && !isListening && !speechEnvError && isOnline && (
                         <button
                           onClick={advanceL2}
                           className="bg-green-500 hover:bg-green-600 text-white font-bold px-5 py-3 rounded-full shadow-md text-sm animate-bounce"
@@ -2144,7 +2206,7 @@
                         : "マイクを押して英文を読めると次のクイズに進むよ！"}
                     </p>
                     {feedbackMsg && (
-                      <p className={`mt-3 font-bold whitespace-pre-line ${feedbackMsg.includes("Excellent") ? "text-green-600 text-lg" : "text-amber-600 text-sm"}`}>
+                      <p className={`mt-3 font-bold whitespace-pre-line ${feedbackMsg.includes("Excellent") ? "text-green-600 text-lg" : feedbackMsg.includes("⚠️") ? "text-red-600 bg-red-50 border-2 border-red-200 p-3 rounded-xl text-sm" : "text-amber-600 text-sm"}`}>
                         {feedbackMsg}
                       </p>
                     )}
@@ -2593,7 +2655,7 @@
                             🎤
                           </button>
                           
-                          {failCount >= 3 && (
+                          {failCount >= 3 && !isListening && !speechEnvError && isOnline && (
                             <button
                               onClick={advanceSlideSentence}
                               className="text-sm bg-green-500 hover:bg-green-600 text-white px-4 py-2.5 rounded-full transition shadow border border-green-400 font-bold"
@@ -2603,7 +2665,7 @@
                           )}
                         </div>
                         <p className="text-slate-400 font-bold text-xs">{isListening ? "🔴 英語ではなしてね..." : "黄色い文をマイクに向かって読もう！"}</p>
-                        {feedbackMsg && <p className={feedbackMsg.includes("ていねいに") || feedbackMsg.includes("マイク") ? "text-yellow-400 font-bold mt-2 whitespace-pre-line text-sm" : "text-emerald-400 font-bold mt-2 text-sm"}>{feedbackMsg}</p>}
+                        {feedbackMsg && <p className={feedbackMsg.includes("⚠️") ? "text-red-200 bg-red-950/90 border border-red-500 px-4 py-2.5 rounded-xl font-bold mt-2 whitespace-pre-line text-sm" : feedbackMsg.includes("ていねいに") || feedbackMsg.includes("マイク") ? "text-yellow-400 font-bold mt-2 whitespace-pre-line text-sm" : "text-emerald-400 font-bold mt-2 text-sm"}>{feedbackMsg}</p>}
                       </div>
                     </div>
                   ) : (
@@ -2698,6 +2760,12 @@
 
       return (
         <div className={`relative ${step === 'GAME' ? 'h-screen w-screen overflow-hidden' : 'min-h-screen'}`}>
+          {/* オフライン警告バー */}
+          {!isOnline && (
+            <div className="fixed top-0 left-0 right-0 z-50 bg-red-600 text-white font-extrabold py-2 px-4 text-center text-xs sm:text-sm shadow-lg">
+              ⚠️ インターネットが切断されています。音声入力を使うにはネットに接続してください。
+            </div>
+          )}
           {/* 通知バナー */}
           {noticeBanner && (
             <div className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900 text-white font-bold px-6 py-3 rounded-full shadow-2xl border-2 border-amber-400 animate-bounce-in text-sm md:text-base">
