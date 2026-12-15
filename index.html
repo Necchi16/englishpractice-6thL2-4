@@ -264,26 +264,42 @@
     ];
 
     // ==========================================
-    // キャラクター育成＆ガチャデータ
+    // キャラクター育成＆ガチャデータ（全30種 鰭脚類しんかテーブル）
     // ==========================================
-    const INNUUNI_STAGES = {
-      1: { id: 1, name: "イッヌーニ", emoji: "🐶", reqExp: 0, next: [2] },
-      2: { id: 2, name: "シバイヌーニ", emoji: "🐕", reqExp: 5, next: [3] },
-      3: { id: 3, name: "プードルニ", emoji: "🐩", reqExp: 15, next: [4] },
-      4: { id: 4, name: "ハスキーニ", emoji: "🐺", reqExp: 30, next: [5] },
-      5: { id: 5, name: "ケルベロスーニ", emoji: "🔥", reqExp: 50, next: [6] },
-      6: { id: 6, name: "ペガサスーニ", emoji: "🦄", reqExp: 80, next: [7] },
-      7: { id: 7, name: "ドラゴンイッヌ", emoji: "🐉", reqExp: 120, next: [8] },
-      8: { id: 8, name: "ゴッドイッヌ", emoji: "👑", reqExp: 200, next: [9] },
-      9: { id: 9, name: "コスモイッヌ", emoji: "🌌", reqExp: 300, next: [10] },
-      10: { id: 10, name: "ギャラクシーイッヌ", emoji: "🌠", reqExp: 450, next: [11] },
-      11: { id: 11, name: "ユニバースイッヌ", emoji: "🪐", reqExp: 650, next: [12] },
-      12: { id: 12, name: "ディメンションイッヌ", emoji: "🌀", reqExp: 900, next: [13] },
-      13: { id: 13, name: "インフィニティイッヌ", emoji: "♾️", reqExp: 1200, next: [14] },
-      14: { id: 14, name: "オメガイッヌ", emoji: "🔯", reqExp: 1600, next: [15] },
-      15: { id: 15, name: "アルティメットイッヌ", emoji: "🌟", reqExp: 2100, next: [16] },
-      16: { id: 16, name: "創造神イッヌ", emoji: "✨", reqExp: 3000, next: [] }
+    const PINNIPED_STAGES = {
+      1:  { id: 1,  name: "アザラシーニ",             species: "アザラシ（幼獣）",           emoji: "🦭",   reqExp: 0,   next: [2] },
+      2:  { id: 2,  name: "ゴマフアザラシーニ",       species: "ゴマフアザラシ",             emoji: "🫧🦭", reqExp: 3,   next: [3] },
+      3:  { id: 3,  name: "ワモンアザラシーニ",       species: "ワモンアザラシ",             emoji: "❄️🦭", reqExp: 7,   next: [4] },
+      4:  { id: 4,  name: "タテゴトアザラシーニ",     species: "タテゴトアザラシ",           emoji: "🎵🦭", reqExp: 12,  next: [5] },
+      5:  { id: 5,  name: "ゼニガタアザラシーニ",     species: "ゼニガタアザラシ",           emoji: "🪙🦭", reqExp: 18,  next: [6] },
+      6:  { id: 6,  name: "クラカケアザラシーニ",     species: "クラカケアザラシ",           emoji: "🎀🦭", reqExp: 25,  next: [7] },
+      7:  { id: 7,  name: "バイカルアザラシーニ",     species: "バイカルアザラシ",           emoji: "💧🦭", reqExp: 33,  next: [8] },
+      8:  { id: 8,  name: "カスピカイアザラシーニ",   species: "カスピカイアザラシ",         emoji: "🌊🦭", reqExp: 42,  next: [9] },
+      9:  { id: 9,  name: "アゴヒゲアザラシーニ",     species: "アゴヒゲアザラシ",           emoji: "🧔🦭", reqExp: 52,  next: [10] },
+      10: { id: 10, name: "ハイイロアザラシーニ",     species: "ハイイロアザラシ",           emoji: "🌫️🦭", reqExp: 63,  next: [11] },
+      11: { id: 11, name: "ズキンアザラシーニ",       species: "ズキンアザラシ",             emoji: "🎈🦭", reqExp: 75,  next: [12] },
+      12: { id: 12, name: "ハワイモンクアザラシーニ", species: "ハワイモンクアザラシ",       emoji: "🌺🦭", reqExp: 88,  next: [13] },
+      13: { id: 13, name: "チチュウカイモンクアザラシーニ", species: "チチュウカイモンクアザラシ", emoji: "🏛️🦭", reqExp: 102, next: [14] },
+      14: { id: 14, name: "カニクイアザラシーニ",     species: "カニクイアザラシ",           emoji: "🦀🦭", reqExp: 117, next: [15] },
+      15: { id: 15, name: "ロスアザラシーニ",         species: "ロスアザラシ",               emoji: "💎🦭", reqExp: 133, next: [16] },
+      16: { id: 16, name: "ウェッデルアザラシーニ",   species: "ウェッデルアザラシ",         emoji: "⛄🦭", reqExp: 150, next: [17] },
+      17: { id: 17, name: "キタオットセイーニ",       species: "キタオットセイ",             emoji: "🐾🦭", reqExp: 168, next: [18] },
+      18: { id: 18, name: "ミナミオットセイーニ",     species: "ミナミオットセイ",           emoji: "🌴🦭", reqExp: 187, next: [19] },
+      19: { id: 19, name: "ガラパゴスオットセイーニ", species: "ガラパゴスオットセイ",       emoji: "🏝️🦭", reqExp: 207, next: [20] },
+      20: { id: 20, name: "ナンキョクオットセイーニ", species: "ナンキョクオットセイ",       emoji: "🧭🦭", reqExp: 228, next: [21] },
+      21: { id: 21, name: "カリフォルニアアシカーニ", species: "カリフォルニアアシカ",       emoji: "🏖️🦭", reqExp: 250, next: [22] },
+      22: { id: 22, name: "ニホンアシカーニ",         species: "ニホンアシカ",               emoji: "🌸🦭", reqExp: 273, next: [23] },
+      23: { id: 23, name: "ガラパゴスアシカーニ",     species: "ガラパゴスアシカ",           emoji: "☀️🦭", reqExp: 297, next: [24] },
+      24: { id: 24, name: "オーストラリアアシカーニ", species: "オーストラリアアシカ",       emoji: "🐚🦭", reqExp: 322, next: [25] },
+      25: { id: 25, name: "ニュージーランドアシカーニ", species: "ニュージーランドアシカ",   emoji: "🌿🦭", reqExp: 348, next: [26] },
+      26: { id: 26, name: "オタリアーニ",             species: "オタリア",                   emoji: "🦁🦭", reqExp: 375, next: [27] },
+      27: { id: 27, name: "トドーニ",                 species: "トド",                       emoji: "💪🦭", reqExp: 403, next: [28] },
+      28: { id: 28, name: "ヒョウアザラシーニ",       species: "ヒョウアザラシ",             emoji: "🐆🦭", reqExp: 432, next: [29] },
+      29: { id: 29, name: "ミナミゾウアザラシーニ",   species: "ミナミゾウアザラシ",         emoji: "🐘🦭", reqExp: 462, next: [30] },
+      30: { id: 30, name: "セイウチーニ",             species: "セイウチ（最終形態）",       emoji: "👑🦭", reqExp: 495, birthExp: 510, next: [] }
     };
+
+    const TOTAL_PINNIPED_COUNT = 30;
 
     const SALMON_TYPES = {
       normal: { id: 'normal', name: '普通のシャケ', exp: 1, emoji: '🐟' },
@@ -326,12 +342,13 @@
     // ==========================================
     const createEmojiSprite = (emoji, size = 64) => {
       const canvas = document.createElement('canvas');
-      canvas.width = size * 2; canvas.height = size * 2;
+      canvas.width = Math.ceil(size * 2.8);
+      canvas.height = size * 2;
       const ctx = canvas.getContext('2d');
       ctx.font = `${size}px Arial`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(emoji, size, size);
+      ctx.fillText(emoji, canvas.width / 2, canvas.height / 2);
       const tex = new THREE.CanvasTexture(canvas);
       const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true });
       return new THREE.Sprite(spriteMat);
@@ -339,87 +356,212 @@
 
     const ThreeCoinGame = ({ playerEmoji, helpers, specialHelper, onFinish }) => {
       const mountRef = useRef(null);
-      const [timeLeft, setTimeLeft] = useState(15);
+      const [timeLeft, setTimeLeft] = useState(30);
       const [score, setScore] = useState(0);
       const gameData = useRef({
-        playerSprite: null, coins: [], enemies: [], helperSprites: [], specialSprite: null, isPlaying: true, score: 0, frozenFrames: 0, keys: {}
+        playerSprite: null,
+        coins: [],
+        enemies: [],
+        fireballs: [],
+        bubbles: [],
+        helperSprites: [],
+        specialSprite: null,
+        isPlaying: true,
+        score: 0,
+        frozenFrames: 0,
+        keys: {}
       });
 
       useEffect(() => {
+        // 海の中のシーン背景
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x87CEEB); 
+        scene.background = new THREE.Color(0x0369a1);
         
-        const w = window.innerWidth;
-        const h = window.innerHeight * 0.72; 
-        const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
-        camera.position.set(0, 120, 0);
+        const w = mountRef.current ? mountRef.current.clientWidth || window.innerWidth : window.innerWidth;
+        const h = mountRef.current ? mountRef.current.clientHeight || (window.innerHeight * 0.72) : (window.innerHeight * 0.72);
+        
+        // カメラを近づけてステージ全体とキャラクターを大きく見やすく表示
+        const camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 1000);
+        camera.position.set(0, 48, 0);
         camera.up.set(0, 0, -1);
         camera.lookAt(0, 0, 0);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(w, h);
         if (mountRef.current) mountRef.current.appendChild(renderer.domElement);
 
-        const grid = new THREE.GridHelper(100, 50, 0xffffff, 0xffffff);
-        grid.material.opacity = 0.5;
+        const calcSafeBounds = () => {
+          const vFov = camera.fov * Math.PI / 180;
+          const zRange = 2 * Math.tan(vFov / 2) * camera.position.y;
+          const xRange = zRange * camera.aspect;
+          return {
+            x: Math.max(12, (xRange / 2) * 0.88),
+            z: Math.max(12, (zRange / 2) * 0.88)
+          };
+        };
+
+        let bounds = calcSafeBounds();
+        let safeX = bounds.x;
+        let safeZ = bounds.z;
+
+        // 海底フィールド
+        const planeGeo = new THREE.PlaneGeometry(180, 180);
+        const planeMat = new THREE.MeshLambertMaterial({ color: 0x075985 });
+        const plane = new THREE.Mesh(planeGeo, planeMat);
+        plane.rotation.x = -Math.PI / 2;
+        scene.add(plane);
+
+        // 海の中のサンゴ・海藻・貝殻の装飾
+        const seaDecors = ['🪸', '🌿', '🐚', '🪸', '🌿'];
+        for (let i = 0; i < 40; i++) {
+          const decorEmoji = seaDecors[i % seaDecors.length];
+          const decor = createEmojiSprite(decorEmoji, 112);
+          decor.scale.set(10.5, 9.0, 1);
+          const tx = (Math.random() - 0.5) * 120;
+          const tz = (Math.random() - 0.5) * 120;
+          if (Math.abs(tx) > safeX - 1.5 || Math.abs(tz) > safeZ - 1.5) {
+            decor.position.set(tx, 3, tz);
+            scene.add(decor);
+          }
+        }
+
+        // 海流に漂う泡エフェクト
+        for (let i = 0; i < 18; i++) {
+          const bubble = createEmojiSprite('🫧', 72);
+          bubble.scale.set(4.6, 4.6, 1);
+          bubble.material.opacity = 0.55;
+          bubble.position.set(
+            (Math.random() - 0.5) * safeX * 2.1,
+            1.2,
+            (Math.random() - 0.5) * safeZ * 2.1
+          );
+          bubble.userData = { speedZ: 0.08 + Math.random() * 0.1, swayOffset: Math.random() * Math.PI * 2 };
+          scene.add(bubble);
+          gameData.current.bubbles.push(bubble);
+        }
+
+        // 水面のきらめき風グリッド
+        const grid = new THREE.GridHelper(120, 30, 0x38bdf8, 0x0284c7);
+        grid.material.opacity = 0.3;
         grid.material.transparent = true;
         scene.add(grid);
 
-        const ambientLight = new THREE.AmbientLight(0xffffff, 1.0);
+        const ambientLight = new THREE.AmbientLight(0xe0f2fe, 1.0);
         scene.add(ambientLight);
+        const dirLight = new THREE.DirectionalLight(0x7dd3fc, 0.9);
+        dirLight.position.set(10, 25, 10);
+        scene.add(dirLight);
 
-        const playerSprite = createEmojiSprite(playerEmoji, 96);
-        playerSprite.scale.set(5, 5, 1);
-        playerSprite.position.y = 2.5;
+        // プレイヤーを大きくくっきり表示
+        const playerSprite = createEmojiSprite(playerEmoji, 128);
+        playerSprite.scale.set(9.5, 7.5, 1);
+        playerSprite.position.y = 2.8;
         scene.add(playerSprite);
         gameData.current.playerSprite = playerSprite;
 
+        // コインの出現
         const spawnCoin = () => {
-          const coin = createEmojiSprite('🪙', 64);
-          coin.scale.set(3, 3, 1);
-          coin.position.set((Math.random() - 0.5) * 90, 1.5, (Math.random() - 0.5) * 90);
+          const coin = createEmojiSprite('🪙', 96);
+          coin.scale.set(6.4, 5.6, 1);
+          coin.position.set((Math.random() - 0.5) * safeX * 1.9, 1.8, (Math.random() - 0.5) * safeZ * 1.9);
           scene.add(coin);
           gameData.current.coins.push(coin);
         };
-        for (let i = 0; i < 8; i++) spawnCoin();
+        for (let i = 0; i < 12; i++) spawnCoin();
 
-        const spawnEnemy = () => {
-          const enemy = createEmojiSprite('👾', 64);
-          enemy.scale.set(4, 4, 1);
-          enemy.position.set((Math.random() - 0.5) * 90, 2, (Math.random() - 0.5) * 90);
-          enemy.userData = { dx: (Math.random() - 0.5) * 0.6, dz: (Math.random() - 0.5) * 0.6 };
+        // 敵キャラの出現（火を吹くモンスター）
+        const enemyEmojis = ['🐲', '👾', '🐉', '👹'];
+        const spawnEnemy = (idx) => {
+          const enemy = createEmojiSprite(enemyEmojis[idx % enemyEmojis.length], 96);
+          enemy.scale.set(7.2, 6.2, 1);
+          enemy.position.set((Math.random() - 0.5) * safeX * 1.9, 2.4, (Math.random() - 0.5) * safeZ * 1.9);
+          enemy.userData = {
+            dx: (Math.random() - 0.5) * 0.48,
+            dz: (Math.random() - 0.5) * 0.48,
+            fireCooldown: 60 + Math.floor(Math.random() * 100),
+            breathScaleFrames: 0
+          };
           scene.add(enemy);
           gameData.current.enemies.push(enemy);
         };
-        for (let i = 0; i < 6; i++) spawnEnemy();
+        for (let i = 0; i < 7; i++) spawnEnemy(i);
 
+        // 敵が火（🔥）を吹く関数
+        const shootFireball = (enemy) => {
+          const fire = createEmojiSprite('🔥', 96);
+          fire.scale.set(5.2, 4.6, 1);
+          fire.position.set(enemy.position.x, 2.6, enemy.position.z);
+
+          let tx = playerSprite.position.x - enemy.position.x;
+          let tz = playerSprite.position.z - enemy.position.z;
+          const dist = Math.sqrt(tx * tx + tz * tz);
+          const fireSpeed = 0.68;
+          let vx = 0, vz = fireSpeed;
+          if (dist > 0.01) {
+            vx = (tx / dist) * fireSpeed;
+            vz = (tz / dist) * fireSpeed;
+          }
+          fire.userData = { vx, vz, life: 115 };
+          scene.add(fire);
+          gameData.current.fireballs.push(fire);
+        };
+
+        // お助けキャラ
         if (helpers && helpers.length > 0) {
-          helpers.forEach(h => {
-            const helperSprite = createEmojiSprite(h.emoji, 64);
-            helperSprite.scale.set(3.5, 3.5, 1);
-            helperSprite.position.set((Math.random() - 0.5) * 90, 2, (Math.random() - 0.5) * 90);
+          const activeHelpers = helpers.slice(-12);
+          activeHelpers.forEach(h => {
+            const helperSprite = createEmojiSprite(h.emoji, 96);
+            helperSprite.scale.set(6.8, 5.4, 1);
+            helperSprite.position.set((Math.random() - 0.5) * safeX * 1.9, 2.2, (Math.random() - 0.5) * safeZ * 1.9);
             helperSprite.userData = { dx: (Math.random() - 0.5) * 0.5, dz: (Math.random() - 0.5) * 0.5 };
             scene.add(helperSprite);
             gameData.current.helperSprites.push(helperSprite);
           });
         }
 
-        // 全レッスンクリア特典の特別なお助けキャラを別枠で出現させる
+        // 全レッスンクリア特典の特別なお助けキャラ（別枠で出現）
         if (specialHelper) {
-          const specialSprite = createEmojiSprite(specialHelper.emoji, 80);
-          specialSprite.scale.set(5.5, 5.5, 1);
-          specialSprite.position.set(0, 3, -15);
-          specialSprite.userData = { dx: 0.85, dz: 0.75 };
+          const specialSprite = createEmojiSprite(specialHelper.emoji, 112);
+          specialSprite.scale.set(8.2, 6.8, 1);
+          specialSprite.position.set(0, 3, -8);
+          specialSprite.userData = { dx: 0.72, dz: 0.64 };
           scene.add(specialSprite);
           gameData.current.specialSprite = specialSprite;
         }
 
+        const triggerHitStun = () => {
+          gameData.current.frozenFrames = 60;
+          if (mountRef.current && mountRef.current.parentElement) {
+            mountRef.current.parentElement.classList.add('shake-animation');
+            setTimeout(() => {
+              if (mountRef.current && mountRef.current.parentElement) {
+                mountRef.current.parentElement.classList.remove('shake-animation');
+              }
+            }, 500);
+          }
+        };
+
+        const handleResize = () => {
+          if (!mountRef.current) return;
+          const nw = mountRef.current.clientWidth || window.innerWidth;
+          const nh = mountRef.current.clientHeight || (window.innerHeight * 0.72);
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+          bounds = calcSafeBounds();
+          safeX = bounds.x;
+          safeZ = bounds.z;
+        };
+
         const handleKeyDown = (e) => { gameData.current.keys[e.key] = true; };
         const handleKeyUp = (e) => { gameData.current.keys[e.key] = false; };
+        window.addEventListener('resize', handleResize);
         window.addEventListener('keydown', handleKeyDown);
         window.addEventListener('keyup', handleKeyUp);
 
         let animationId;
+        let frameCount = 0;
         const timerId = setInterval(() => {
           setTimeLeft(prev => {
             if (prev <= 1) {
@@ -434,27 +576,40 @@
         const animate = () => {
           if (!gameData.current.isPlaying) return;
           animationId = requestAnimationFrame(animate);
+          frameCount++;
 
-          const { playerSprite, coins, enemies, helperSprites, specialSprite, keys } = gameData.current;
+          const { playerSprite, coins, enemies, fireballs, bubbles, helperSprites, specialSprite, keys } = gameData.current;
 
+          // 海の泡のアニメーション
+          bubbles.forEach(b => {
+            b.position.z -= b.userData.speedZ;
+            b.position.x += Math.sin(frameCount * 0.04 + b.userData.swayOffset) * 0.03;
+            if (b.position.z < -safeZ * 1.1) {
+              b.position.z = safeZ * 1.1;
+              b.position.x = (Math.random() - 0.5) * safeX * 2;
+            }
+          });
+
+          // プレイヤーの移動とスタン処理
           if (gameData.current.frozenFrames > 0) {
             gameData.current.frozenFrames--;
-            playerSprite.material.opacity = Math.floor(gameData.current.frozenFrames / 10) % 2 === 0 ? 0.3 : 1.0;
+            playerSprite.material.opacity = Math.floor(gameData.current.frozenFrames / 8) % 2 === 0 ? 0.3 : 1.0;
           } else {
             playerSprite.material.opacity = 1.0;
             let dx = 0, dz = 0;
-            const speed = 0.6;
+            const speed = 0.62;
             if (keys['ArrowUp'] || keys['w']) dz -= speed;
             if (keys['ArrowDown'] || keys['s']) dz += speed;
             if (keys['ArrowLeft'] || keys['a']) dx -= speed;
             if (keys['ArrowRight'] || keys['d']) dx += speed;
-            playerSprite.position.x = Math.max(-48, Math.min(48, playerSprite.position.x + dx));
-            playerSprite.position.z = Math.max(-48, Math.min(48, playerSprite.position.z + dz));
+            playerSprite.position.x = Math.max(-safeX, Math.min(safeX, playerSprite.position.x + dx));
+            playerSprite.position.z = Math.max(-safeZ, Math.min(safeZ, playerSprite.position.z + dz));
           }
 
+          // コイン取得判定
           for (let i = coins.length - 1; i >= 0; i--) {
             const c = coins[i];
-            if (playerSprite.position.distanceTo(c.position) < 3.5) {
+            if (playerSprite.position.distanceTo(c.position) < 5.2) {
               scene.remove(c);
               coins.splice(i, 1);
               gameData.current.score++;
@@ -463,53 +618,132 @@
             }
           }
 
+          // 敵の移動と火吹き攻撃
           enemies.forEach(e => {
             e.position.x += e.userData.dx;
             e.position.z += e.userData.dz;
-            if (e.position.x > 48 || e.position.x < -48) e.userData.dx *= -1;
-            if (e.position.z > 48 || e.position.z < -48) e.userData.dz *= -1;
+            if (e.position.x > safeX || e.position.x < -safeX) e.userData.dx *= -1;
+            if (e.position.z > safeZ || e.position.z < -safeZ) e.userData.dz *= -1;
+
+            e.userData.fireCooldown--;
+            if (e.userData.fireCooldown <= 0) {
+              shootFireball(e);
+              e.userData.fireCooldown = 95 + Math.floor(Math.random() * 95);
+              e.userData.breathScaleFrames = 14;
+            }
+
+            if (e.userData.breathScaleFrames > 0) {
+              e.userData.breathScaleFrames--;
+              e.scale.set(8.6, 7.5, 1);
+            } else {
+              e.scale.set(7.2, 6.2, 1);
+            }
             
-            if (gameData.current.frozenFrames === 0 && playerSprite.position.distanceTo(e.position) < 3) {
-              gameData.current.frozenFrames = 60;
-              if (mountRef.current && mountRef.current.parentElement) {
-                mountRef.current.parentElement.classList.add('shake-animation');
-                setTimeout(() => {
-                  if (mountRef.current && mountRef.current.parentElement) {
-                    mountRef.current.parentElement.classList.remove('shake-animation');
-                  }
-                }, 500);
-              }
+            if (gameData.current.frozenFrames === 0 && playerSprite.position.distanceTo(e.position) < 4.4) {
+              triggerHitStun();
             }
           });
 
+          // 火の玉（🔥）の移動・当たり判定
+          for (let i = fireballs.length - 1; i >= 0; i--) {
+            const f = fireballs[i];
+            f.position.x += f.userData.vx;
+            f.position.z += f.userData.vz;
+            f.userData.life--;
+
+            const pulse = 5.0 + Math.sin(frameCount * 0.35) * 0.55;
+            f.scale.set(pulse, pulse * 0.9, 1);
+
+            if (
+              f.userData.life <= 0 ||
+              Math.abs(f.position.x) > safeX * 1.18 ||
+              Math.abs(f.position.z) > safeZ * 1.18
+            ) {
+              scene.remove(f);
+              fireballs.splice(i, 1);
+              continue;
+            }
+
+            // お助けキャラ・特別キャラが火を消してくれる判定
+            let extinguished = false;
+            for (let j = 0; j < helperSprites.length; j++) {
+              if (helperSprites[j].position.distanceTo(f.position) < 4.2) {
+                extinguished = true;
+                break;
+              }
+            }
+            if (!extinguished && specialSprite && specialSprite.position.distanceTo(f.position) < 5.2) {
+              extinguished = true;
+            }
+            if (extinguished) {
+              scene.remove(f);
+              fireballs.splice(i, 1);
+              continue;
+            }
+
+            // プレイヤーへの火炎直撃判定
+            if (gameData.current.frozenFrames === 0 && playerSprite.position.distanceTo(f.position) < 3.8) {
+              scene.remove(f);
+              fireballs.splice(i, 1);
+              triggerHitStun();
+            }
+          }
+
+          // お助けキャラの行動（敵を追いかけて撃退）
           helperSprites.forEach(h => {
+            let closestEnemy = null;
+            let minDist = Infinity;
+            enemies.forEach(e => {
+              const d = h.position.distanceTo(e.position);
+              if (d < minDist) {
+                minDist = d;
+                closestEnemy = e;
+              }
+            });
+
+            if (closestEnemy) {
+              const dx = closestEnemy.position.x - h.position.x;
+              const dz = closestEnemy.position.z - h.position.z;
+              const dist = Math.sqrt(dx * dx + dz * dz);
+              if (dist > 0) {
+                h.userData.dx = (dx / dist) * 0.68;
+                h.userData.dz = (dz / dist) * 0.68;
+              }
+            }
+
             h.position.x += h.userData.dx;
             h.position.z += h.userData.dz;
-            if (h.position.x > 48 || h.position.x < -48) h.userData.dx *= -1;
-            if (h.position.z > 48 || h.position.z < -48) h.userData.dz *= -1;
+            if (h.position.x > safeX) { h.position.x = safeX; h.userData.dx *= -1; }
+            if (h.position.x < -safeX) { h.position.x = -safeX; h.userData.dx *= -1; }
+            if (h.position.z > safeZ) { h.position.z = safeZ; h.userData.dz *= -1; }
+            if (h.position.z < -safeZ) { h.position.z = -safeZ; h.userData.dz *= -1; }
 
             enemies.forEach(e => {
-              if (h.position.distanceTo(e.position) < 3.5) {
-                e.position.set((Math.random() - 0.5) * 90, 2, (Math.random() - 0.5) * 90);
+              if (h.position.distanceTo(e.position) < 4.8) {
+                e.position.set((Math.random() - 0.5) * safeX * 1.9, 2.4, (Math.random() - 0.5) * safeZ * 1.9);
+                e.userData.fireCooldown = 110;
               }
             });
           });
 
-          // 特別なお助けキャラの動き（高速移動＋広範囲で敵を吹き飛ばし、近くのコインも自動で集める）
+          // 特別なお助けキャラの動き（高速移動＋敵撃退＋近くのコイン回収）
           if (specialSprite) {
             specialSprite.position.x += specialSprite.userData.dx;
             specialSprite.position.z += specialSprite.userData.dz;
-            if (specialSprite.position.x > 46 || specialSprite.position.x < -46) specialSprite.userData.dx *= -1;
-            if (specialSprite.position.z > 46 || specialSprite.position.z < -46) specialSprite.userData.dz *= -1;
+            if (specialSprite.position.x > safeX) { specialSprite.position.x = safeX; specialSprite.userData.dx *= -1; }
+            if (specialSprite.position.x < -safeX) { specialSprite.position.x = -safeX; specialSprite.userData.dx *= -1; }
+            if (specialSprite.position.z > safeZ) { specialSprite.position.z = safeZ; specialSprite.userData.dz *= -1; }
+            if (specialSprite.position.z < -safeZ) { specialSprite.position.z = -safeZ; specialSprite.userData.dz *= -1; }
 
             enemies.forEach(e => {
-              if (specialSprite.position.distanceTo(e.position) < 6.0) {
-                e.position.set((Math.random() - 0.5) * 90, 2, (Math.random() - 0.5) * 90);
+              if (specialSprite.position.distanceTo(e.position) < 5.6) {
+                e.position.set((Math.random() - 0.5) * safeX * 1.9, 2.4, (Math.random() - 0.5) * safeZ * 1.9);
+                e.userData.fireCooldown = 110;
               }
             });
             for (let i = coins.length - 1; i >= 0; i--) {
               const c = coins[i];
-              if (specialSprite.position.distanceTo(c.position) < 4.5) {
+              if (specialSprite.position.distanceTo(c.position) < 5.0) {
                 scene.remove(c);
                 coins.splice(i, 1);
                 gameData.current.score++;
@@ -524,6 +758,7 @@
         animate();
 
         return () => {
+          window.removeEventListener('resize', handleResize);
           window.removeEventListener('keydown', handleKeyDown);
           window.removeEventListener('keyup', handleKeyUp);
           clearInterval(timerId);
@@ -541,20 +776,20 @@
       const handleBtn = (key, isDown) => { gameData.current.keys[key] = isDown; };
 
       return (
-        <div className="flex flex-col items-center bg-gray-900 w-full h-full touch-none relative">
-          <div className="absolute top-4 right-6 flex gap-3 z-10 pointer-events-none">
-            <div className="text-xl md:text-2xl font-bold text-white bg-gray-800/80 px-5 py-2 rounded-full border-2 border-gray-600 backdrop-blur">⏳ {timeLeft}</div>
-            <div className="text-xl md:text-2xl font-bold text-yellow-400 bg-gray-800/80 px-5 py-2 rounded-full border-2 border-gray-600 backdrop-blur">🪙 {score}</div>
+        <div className="flex flex-col items-center bg-cyan-950 w-full h-full touch-none relative">
+          <div className="absolute top-3 left-0 right-0 flex justify-between px-4 sm:px-6 z-10 pointer-events-none">
+            <div className="text-xl sm:text-2xl font-bold text-cyan-100 bg-cyan-900/85 px-5 py-2 rounded-full border-2 border-cyan-400/60 backdrop-blur ml-24 md:ml-28">🌊 ⏳ {timeLeft}秒</div>
+            <div className="text-xl sm:text-2xl font-bold text-yellow-300 bg-cyan-900/85 px-5 py-2 rounded-full border-2 border-cyan-400/60 backdrop-blur">🪙 {score}</div>
           </div>
-          <div className="flex-1 w-full overflow-hidden flex items-center justify-center bg-sky-200" ref={mountRef}></div>
-          <div className="h-48 w-full bg-gray-800 border-t-4 border-gray-700 flex items-center justify-center shrink-0">
-            <div className="grid grid-cols-3 gap-3 w-full max-w-[280px]">
+          <div className="flex-1 w-full overflow-hidden flex items-center justify-center bg-sky-800" ref={mountRef}></div>
+          <div className="h-36 sm:h-40 w-full bg-cyan-950 border-t-4 border-cyan-800 flex items-center justify-center shrink-0 py-2">
+            <div className="grid grid-cols-3 gap-3 w-full max-w-[270px]">
               <div />
-              <button onPointerDown={() => handleBtn('ArrowUp', true)} onPointerUp={() => handleBtn('ArrowUp', false)} onPointerLeave={() => handleBtn('ArrowUp', false)} className="bg-gray-600 text-white p-5 rounded-2xl text-3xl active:bg-blue-500 flex items-center justify-center shadow-lg">⬆️</button>
+              <button onPointerDown={() => handleBtn('ArrowUp', true)} onPointerUp={() => handleBtn('ArrowUp', false)} onPointerLeave={() => handleBtn('ArrowUp', false)} className="bg-cyan-700 text-white py-3.5 px-5 rounded-2xl text-3xl active:bg-sky-400 flex items-center justify-center shadow-lg border border-cyan-500">⬆️</button>
               <div />
-              <button onPointerDown={() => handleBtn('ArrowLeft', true)} onPointerUp={() => handleBtn('ArrowLeft', false)} onPointerLeave={() => handleBtn('ArrowLeft', false)} className="bg-gray-600 text-white p-5 rounded-2xl text-3xl active:bg-blue-500 flex items-center justify-center shadow-lg">⬅️</button>
-              <button onPointerDown={() => handleBtn('ArrowDown', true)} onPointerUp={() => handleBtn('ArrowDown', false)} onPointerLeave={() => handleBtn('ArrowDown', false)} className="bg-gray-600 text-white p-5 rounded-2xl text-3xl active:bg-blue-500 flex items-center justify-center shadow-lg">⬇️</button>
-              <button onPointerDown={() => handleBtn('ArrowRight', true)} onPointerUp={() => handleBtn('ArrowRight', false)} onPointerLeave={() => handleBtn('ArrowRight', false)} className="bg-gray-600 text-white p-5 rounded-2xl text-3xl active:bg-blue-500 flex items-center justify-center shadow-lg">➡️</button>
+              <button onPointerDown={() => handleBtn('ArrowLeft', true)} onPointerUp={() => handleBtn('ArrowLeft', false)} onPointerLeave={() => handleBtn('ArrowLeft', false)} className="bg-cyan-700 text-white py-3.5 px-5 rounded-2xl text-3xl active:bg-sky-400 flex items-center justify-center shadow-lg border border-cyan-500">⬅️</button>
+              <button onPointerDown={() => handleBtn('ArrowDown', true)} onPointerUp={() => handleBtn('ArrowDown', false)} onPointerLeave={() => handleBtn('ArrowDown', false)} className="bg-cyan-700 text-white py-3.5 px-5 rounded-2xl text-3xl active:bg-sky-400 flex items-center justify-center shadow-lg border border-cyan-500">⬇️</button>
+              <button onPointerDown={() => handleBtn('ArrowRight', true)} onPointerUp={() => handleBtn('ArrowRight', false)} onPointerLeave={() => handleBtn('ArrowRight', false)} className="bg-cyan-700 text-white py-3.5 px-5 rounded-2xl text-3xl active:bg-sky-400 flex items-center justify-center shadow-lg border border-cyan-500">➡️</button>
             </div>
           </div>
         </div>
@@ -582,7 +817,11 @@
       const [items, setItems] = useState({ normal: 0, silver: 0, gold: 0, legend: 0 });
       const [level, setLevel] = useState(1);
       const [exp, setExp] = useState(0);
+      const [generation, setGeneration] = useState(1);
       const [helpers, setHelpers] = useState([]);
+      const [discoveredIds, setDiscoveredIds] = useState([1]);
+      const [showDexModal, setShowDexModal] = useState(false);
+      const [birthCelebration, setBirthCelebration] = useState(null);
       const [clearStats, setClearStats] = useState({ l1: 0, l2: 0, l3: 0 });
       const [canPlayGame, setCanPlayGame] = useState(false);
 
@@ -686,9 +925,11 @@
         load('cebuPracticeName', setStudentName, false, true);
         load('cebuPracticeCoins', setTotalCoins);
         load('cebuPracticeItems', setItems, true);
-        load('cebuPracticeLevel', setLevel);
-        load('cebuPracticeExp', setExp);
-        load('cebuPracticeHelpers', setHelpers, true);
+        load('cebuSealLevel', (lv) => setLevel(PINNIPED_STAGES[lv] ? lv : 1));
+        load('cebuSealExp', setExp);
+        load('cebuSealGen', (g) => setGeneration(g >= 1 ? g : 1));
+        load('cebuSealHelpers', setHelpers, true);
+        load('cebuSealDiscovered', setDiscoveredIds, true);
         load('cebuPracticeWorks', setSavedWorks, true);
         load('cebuPracticeStats', setClearStats, true);
       }, []);
@@ -698,19 +939,23 @@
         try { localStorage.setItem('cebuPracticeName', name); } catch (e) {}
       };
 
-      const saveProgress = (newCoins, newItems, newLevel, newExp, newHelpers) => {
+      const saveProgress = (newCoins, newItems, newLevel, newExp, newHelpers, newGen = generation, newDiscovered = discoveredIds) => {
         try {
           localStorage.setItem('cebuPracticeCoins', newCoins.toString());
           localStorage.setItem('cebuPracticeItems', JSON.stringify(newItems));
-          localStorage.setItem('cebuPracticeLevel', newLevel.toString());
-          localStorage.setItem('cebuPracticeExp', newExp.toString());
-          if (newHelpers) localStorage.setItem('cebuPracticeHelpers', JSON.stringify(newHelpers));
+          localStorage.setItem('cebuSealLevel', newLevel.toString());
+          localStorage.setItem('cebuSealExp', newExp.toString());
+          localStorage.setItem('cebuSealGen', newGen.toString());
+          if (newHelpers) localStorage.setItem('cebuSealHelpers', JSON.stringify(newHelpers));
+          if (newDiscovered) localStorage.setItem('cebuSealDiscovered', JSON.stringify(newDiscovered));
         } catch (e) {}
         setTotalCoins(newCoins);
         setItems(newItems);
         setLevel(newLevel);
         setExp(newExp);
+        setGeneration(newGen);
         if (newHelpers) setHelpers(newHelpers);
+        if (newDiscovered) setDiscoveredIds(newDiscovered);
       };
 
       const incrementClearStat = (lessonKey) => {
@@ -966,29 +1211,82 @@
         }
       };
 
-      // イッヌーニにシャケをあげる
-      const feedInnuuni = (type) => {
+      // 最終形態（Lv.30 セイウチーニ）が新しい「アザラシーニ」を産む処理
+      const triggerBirth = (currentItemsToSave = items) => {
+        const finalStage = PINNIPED_STAGES[TOTAL_PINNIPED_COUNT];
+        let newHelpers = [...helpers];
+        if (!newHelpers.find(h => h.id === finalStage.id)) {
+          newHelpers.push(finalStage);
+        }
+        const nextGen = generation + 1;
+        const nextDiscovered = discoveredIds.includes(1) ? discoveredIds : [...discoveredIds, 1];
+
+        saveProgress(totalCoins, currentItemsToSave, 1, 0, newHelpers, nextGen, nextDiscovered);
+        setBirthCelebration({
+          parentName: finalStage.name,
+          parentEmoji: finalStage.emoji,
+          babyName: PINNIPED_STAGES[1].name,
+          babyEmoji: PINNIPED_STAGES[1].emoji,
+          newGeneration: nextGen
+        });
+      };
+
+      // アザラシーニたちにごはん（シャケ）をあげる処理
+      const feedPinniped = (type) => {
         if ((items[type] || 0) > 0) {
           const salmon = SALMON_TYPES[type];
           const newItems = { ...items, [type]: items[type] - 1 };
           const newExp = exp + salmon.exp;
 
-          const curStage = INNUUNI_STAGES[level] || INNUUNI_STAGES[1];
-          const req = curStage.next.length > 0 ? INNUUNI_STAGES[curStage.next[0]].reqExp : 999999;
-          let newLevel = level;
-          let newHelpers = [...helpers];
+          const curStage = PINNIPED_STAGES[level] || PINNIPED_STAGES[1];
 
-          if (newExp >= req && curStage.next.length > 0) {
-            newLevel = curStage.next[0];
-            if (!newHelpers.find(h => h.id === curStage.id)) {
-              newHelpers.push(curStage);
+          // 最終形態（Lv.30）に達している場合、誕生EXPに到達すると自動でアザラシーニを産む
+          if (level >= TOTAL_PINNIPED_COUNT) {
+            const birthReq = curStage.birthExp || (curStage.reqExp + 15);
+            if (newExp >= birthReq) {
+              triggerBirth(newItems);
+              return;
+            } else {
+              saveProgress(totalCoins, newItems, level, newExp, helpers, generation, discoveredIds);
+              setFeedbackMsg(`${salmon.name} をたべた！ あと ${birthReq - newExp} EXP でアザラシーニが産まれるよ！`);
+              setTimeout(() => setFeedbackMsg(""), 2500);
+              return;
             }
-            showNotice(`🎉 進化したよ！ ${INNUUNI_STAGES[newLevel].name} になった！`);
           }
 
-          saveProgress(totalCoins, newItems, newLevel, newExp, newHelpers);
-          setFeedbackMsg(`${salmon.name} をたべた！ +${salmon.exp} EXP`);
-          setTimeout(() => setFeedbackMsg(""), 2000);
+          // 連続進化にも対応（経験値が大きいシャケをあげた場合）
+          let newLevel = level;
+          let newHelpers = [...helpers];
+          let newDiscovered = [...discoveredIds];
+          let evolvedNames = [];
+
+          while (PINNIPED_STAGES[newLevel] && PINNIPED_STAGES[newLevel].next.length > 0) {
+            const nextId = PINNIPED_STAGES[newLevel].next[0];
+            const nextStageObj = PINNIPED_STAGES[nextId];
+            if (newExp >= nextStageObj.reqExp) {
+              const prevStageObj = PINNIPED_STAGES[newLevel];
+              if (!newHelpers.find(h => h.id === prevStageObj.id)) {
+                newHelpers.push(prevStageObj);
+              }
+              if (!newDiscovered.includes(nextId)) {
+                newDiscovered.push(nextId);
+              }
+              newLevel = nextId;
+              evolvedNames.push(nextStageObj.name);
+            } else {
+              break;
+            }
+          }
+
+          saveProgress(totalCoins, newItems, newLevel, newExp, newHelpers, generation, newDiscovered);
+          if (evolvedNames.length > 0) {
+            const latestName = evolvedNames[evolvedNames.length - 1];
+            showNotice(`🎉 進化したよ！「${latestName}」になった！`);
+            setFeedbackMsg(`🎉「${latestName}」にしんかしたよ！`);
+          } else {
+            setFeedbackMsg(`${salmon.name} をたべた！ +${salmon.exp} EXP`);
+          }
+          setTimeout(() => setFeedbackMsg(""), 2400);
         }
       };
 
@@ -1004,8 +1302,13 @@
         </button>
       );
 
-      const currentStage = INNUUNI_STAGES[level] || INNUUNI_STAGES[1];
-      const nextReq = currentStage.next.length > 0 ? INNUUNI_STAGES[currentStage.next[0]].reqExp : 'MAX';
+      const currentStage = PINNIPED_STAGES[level] || PINNIPED_STAGES[1];
+      const isFinalForm = level >= TOTAL_PINNIPED_COUNT;
+      const nextReq = isFinalForm
+        ? (currentStage.birthExp || currentStage.reqExp + 15)
+        : PINNIPED_STAGES[currentStage.next[0]].reqExp;
+      const prevReq = currentStage.reqExp || 0;
+      const progressPercent = Math.min(100, Math.max(0, ((exp - prevReq) / Math.max(1, nextReq - prevReq)) * 100));
       const isAllInputsFilled = inputs.every(inp => inp.action && inp.action.trim() !== '');
       const hasAllLessonsCleared = (clearStats.l1 || 0) > 0 && (clearStats.l2 || 0) > 0 && (clearStats.l3 || 0) > 0;
       // ==========================================
@@ -1123,146 +1426,187 @@
                   <input
                     type="text"
                     value={studentName}
-                    onChange={(e) => saveStudentName(e.target.value)}
+                    onChange={e => saveStudentName(e.target.value)}
                     placeholder="例: Momotaro"
-                    className="px-4 py-2.5 rounded-xl border-2 border-sky-400 font-note font-bold text-xl text-sky-900 bg-white w-full sm:w-56 text-center focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder:text-slate-400"
+                    className="w-full sm:w-56 px-4 py-2.5 rounded-xl border-2 border-sky-300 font-note font-bold text-xl text-sky-900 bg-white focus:outline-none focus:border-sky-500 text-center"
                   />
                 </div>
 
-                {/* 3つのレッスン選択カード */}
-                <h2 className="text-lg font-extrabold text-gray-700 mb-3 text-left">✈️ 練習するレッスンをえらぼう（クリアするとゲームができるよ！）</h2>
+                {/* Lesson 1〜3 選択カード */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
                   {/* Lesson 1 */}
-                  <button
-                    onClick={() => {
-                      setL1Turn(0);
-                      setL1Cleared(false);
-                      goToStep('LESSON1');
-                    }}
-                    className="text-left bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white p-5 rounded-2xl shadow-lg transform transition hover:-translate-y-1 flex flex-col justify-between"
-                  >
+                  <div className="bg-gradient-to-b from-sky-50 to-white rounded-2xl p-5 border-2 border-sky-200 shadow-sm flex flex-col justify-between text-left">
                     <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="bg-white/20 text-xs font-black px-2.5 py-1 rounded-full">LESSON 1</span>
-                        {clearStats.l1 > 0 && <span className="bg-amber-300 text-slate-900 text-xs font-black px-2 py-0.5 rounded-full">💮 {clearStats.l1}回クリア</span>}
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="bg-sky-600 text-white text-xs font-black px-3 py-1 rounded-full">LESSON 1</span>
+                        {clearStats.l1 > 0 && <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">✅ {clearStats.l1}回クリア</span>}
                       </div>
-                      <div className="text-3xl mb-1">🛂</div>
-                      <h3 className="text-xl font-extrabold mb-1">At the Airport</h3>
-                      <p className="text-xs text-sky-100 font-bold leading-relaxed">空港での入国審査！審査官の質問を聞いて英語で答えよう（全6ターン）</p>
+                      <h3 className="text-lg font-extrabold text-slate-800 mb-1">🛂 At the Airport</h3>
+                      <p className="text-xs font-bold text-gray-500 leading-relaxed mb-4">
+                        空港の入国審査ロールプレイ！審査官の質問を聞いて6つのセリフを答えよう。
+                      </p>
                     </div>
-                    <div className="mt-4 bg-white text-blue-700 font-extrabold text-center py-2 rounded-xl text-sm shadow">
-                      ▶ 会話ロールプレイへ
-                    </div>
-                  </button>
+                    <button
+                      onClick={() => { setL1Turn(0); setL1Cleared(false); goToStep('LESSON1'); }}
+                      className="w-full bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3 rounded-xl shadow transition transform hover:scale-[1.02]"
+                    >
+                      ▶ 入国審査を練習！
+                    </button>
+                  </div>
 
                   {/* Lesson 2 */}
-                  <button
-                    onClick={() => {
-                      setL2Index(0);
-                      setL2Cleared(false);
-                      goToStep('LESSON2');
-                    }}
-                    className="text-left bg-gradient-to-br from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white p-5 rounded-2xl shadow-lg transform transition hover:-translate-y-1 flex flex-col justify-between"
-                  >
+                  <div className="bg-gradient-to-b from-amber-50 to-white rounded-2xl p-5 border-2 border-amber-200 shadow-sm flex flex-col justify-between text-left">
                     <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="bg-white/20 text-xs font-black px-2.5 py-1 rounded-full">LESSON 2</span>
-                        {clearStats.l2 > 0 && <span className="bg-white text-orange-700 text-xs font-black px-2 py-0.5 rounded-full">💮 {clearStats.l2}回クリア</span>}
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="bg-amber-500 text-white text-xs font-black px-3 py-1 rounded-full">LESSON 2</span>
+                        {clearStats.l2 > 0 && <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">✅ {clearStats.l2}回クリア</span>}
                       </div>
-                      <div className="text-3xl mb-1">🏝️</div>
-                      <h3 className="text-xl font-extrabold mb-1">Philippines Quiz</h3>
-                      <p className="text-xs text-amber-50 font-bold leading-relaxed">フィリピンクイズの8つの英文！◯✕予想をして声に出して読もう</p>
+                      <h3 className="text-lg font-extrabold text-slate-800 mb-1">🏝️ Philippines Quiz</h3>
+                      <p className="text-xs font-bold text-gray-500 leading-relaxed mb-4">
+                        フィリピンクイズ8問！⭕❌を答えて答えを確かめながら英文を声に出して読もう。
+                      </p>
                     </div>
-                    <div className="mt-4 bg-white text-orange-700 font-extrabold text-center py-2 rounded-xl text-sm shadow">
-                      ▶ クイズ英文を練習
-                    </div>
-                  </button>
+                    <button
+                      onClick={() => { setL2Index(0); setL2Cleared(false); goToStep('LESSON2'); }}
+                      className="w-full bg-amber-500 hover:bg-amber-600 text-white font-extrabold py-3 rounded-xl shadow transition transform hover:scale-[1.02]"
+                    >
+                      ▶ クイズ英文を練習！
+                    </button>
+                  </div>
 
                   {/* Lesson 3 */}
-                  <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5 rounded-2xl shadow-lg flex flex-col justify-between">
+                  <div className="bg-gradient-to-b from-emerald-50 to-white rounded-2xl p-5 border-2 border-emerald-200 shadow-sm flex flex-col justify-between text-left">
                     <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="bg-white/20 text-xs font-black px-2.5 py-1 rounded-full">LESSON 3</span>
-                        {clearStats.l3 > 0 && <span className="bg-amber-300 text-slate-900 text-xs font-black px-2 py-0.5 rounded-full">💮 {clearStats.l3}回クリア</span>}
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">LESSON 3</span>
+                        {clearStats.l3 > 0 && <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">✅ {clearStats.l3}回クリア</span>}
                       </div>
-                      <div className="text-3xl mb-1">🏞️</div>
-                      <h3 className="text-xl font-extrabold mb-1">Sightseeing</h3>
-                      <p className="text-xs text-emerald-50 font-bold leading-relaxed">セブ観光の4つの英文（I want to go to...）を作って発表しよう！</p>
+                      <h3 className="text-lg font-extrabold text-slate-800 mb-1">🏞️ Sightseeing</h3>
+                      <p className="text-xs font-bold text-gray-500 leading-relaxed mb-4">
+                        セブ島で行きたい場所・見たい名所・したいこと・感想の4つの英文を作って発表しよう！
+                      </p>
                     </div>
-                    <div className="mt-4 flex flex-col gap-2">
-                      <button
-                        onClick={() => {
-                          setInputs(JSON.parse(JSON.stringify(INITIAL_INPUTS)));
-                          goToStep('INPUT');
-                        }}
-                        className="bg-white hover:bg-emerald-50 text-teal-800 font-extrabold text-center py-2 rounded-xl text-sm shadow transition"
-                      >
-                        ▶ じぶんの観光文をつくる
-                      </button>
-                      <button
-                        onClick={startModelLesson3}
-                        className="bg-teal-800/60 hover:bg-teal-800 text-white font-bold text-center py-1.5 rounded-xl text-xs border border-white/30 transition"
-                      >
-                        ⚡ 例文(Kawasan falls)を練習
-                      </button>
-                    </div>
+                    <button
+                      onClick={() => { setInputs(JSON.parse(JSON.stringify(INITIAL_INPUTS))); goToStep('INPUT'); }}
+                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl shadow transition transform hover:scale-[1.02]"
+                    >
+                      ▶ 4つの観光文をつくる！
+                    </button>
                   </div>
                 </div>
 
                 {/* Lesson 3 で作ったスライド一覧 */}
                 {savedWorks.length > 0 && (
-                  <div className="mb-8 text-left bg-gray-50 p-4 rounded-2xl border-2 border-gray-200">
-                    <h3 className="font-bold text-gray-700 mb-3">📁 Lesson 3 でつくったセブ観光スライド</h3>
-                    <div className="space-y-3 max-h-56 overflow-y-auto pr-2 custom-scrollbar">
+                  <div className="mb-8 text-left bg-emerald-50/60 p-4 rounded-2xl border-2 border-emerald-200">
+                    <h3 className="font-extrabold text-emerald-900 mb-3 text-sm">📁 つくった セブ観光スライド（Lesson 3）</h3>
+                    <div className="space-y-2.5 max-h-52 overflow-y-auto pr-1 custom-scrollbar">
                       {savedWorks.map((work, idx) => (
-                        <div key={idx} className="flex flex-col gap-2 bg-white p-3 rounded-xl shadow-sm border border-gray-100">
-                          <span className="text-xs font-bold text-gray-500">{work.date} の作品 ({savedWorks.length - idx})</span>
-                          <p className="text-base font-note font-bold text-teal-800">{work.sentence}</p>
-                          <div className="flex gap-2">
-                            <button onClick={() => { setViewingWork(work); setFailCount(0); setLocalVoiceCleared(false); setPracticeIndex(0); setFeedbackMsg(""); goToStep('VIEW_SLIDESHOW'); }} className="text-sm bg-teal-100 hover:bg-teal-200 text-teal-900 font-bold py-2 px-3 rounded-lg shadow-sm border border-teal-300 flex-1">▶️ 発表練習をする</button>
-                            <button onClick={() => { setViewingWork(work); goToStep('IMAGE_INPUT'); }} className="text-sm bg-yellow-100 hover:bg-yellow-200 text-yellow-800 font-bold py-2 px-3 rounded-lg shadow-sm border border-yellow-300 flex-1">✏️ 文章・画像を修正</button>
+                        <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3 rounded-xl shadow-sm border border-emerald-100">
+                          <div className="min-w-0 flex-1">
+                            <span className="text-xs font-bold text-gray-400 block">{work.date}</span>
+                            <p className="text-sm font-note font-bold text-emerald-900 truncate">{work.sentence}</p>
+                          </div>
+                          <div className="flex gap-2 shrink-0">
+                            <button
+                              onClick={() => { setViewingWork(work); setFailCount(0); setLocalVoiceCleared(false); setPracticeIndex(0); setFeedbackMsg(""); goToStep('VIEW_SLIDESHOW'); }}
+                              className="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold py-2 px-3 rounded-lg border border-emerald-300"
+                            >
+                              ▶️ スライド練習
+                            </button>
+                            <button
+                              onClick={() => { setViewingWork(work); goToStep('IMAGE_INPUT'); }}
+                              className="text-xs bg-yellow-100 hover:bg-yellow-200 text-yellow-800 font-bold py-2 px-3 rounded-lg border border-yellow-300"
+                            >
+                              ✏️ 修正
+                            </button>
                           </div>
                         </div>
                       ))}
                     </div>
                   </div>
                 )}
-                
-                {/* イッヌーニ育成＆ゲーム・ガチャコーナー */}
+
+                {/* 鰭脚類キャラクター育成＆ゲーム・ガチャコーナー */}
                 <div className="border-t-4 border-dashed border-gray-200 pt-6 text-center">
-                  <div className="flex justify-between items-center mb-4">
-                    <h2 className="text-xl font-bold text-gray-700">🐶 キャラクターの おせわ</h2>
-                    <div className="bg-yellow-100 text-yellow-800 font-bold px-4 py-1 rounded-full border-2 border-yellow-300">🪙 {totalCoins} コイン</div>
+                  <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-xl font-bold text-cyan-900">🦭 鰭脚類キャラの おせわ</h2>
+                      <span className="text-xs font-bold bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full border border-cyan-300">
+                        第{generation}世代
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => setShowDexModal(true)}
+                        className="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold px-3 py-1.5 rounded-full border border-sky-300 shadow-sm transition"
+                      >
+                        📖 しんか図鑑 ({discoveredIds.length}/{TOTAL_PINNIPED_COUNT})
+                      </button>
+                      <div className="bg-yellow-100 text-yellow-800 font-bold px-4 py-1 rounded-full border-2 border-yellow-300">
+                        🪙 {totalCoins} コイン
+                      </div>
+                    </div>
                   </div>
                   
-                  <div className="bg-sky-50 p-6 rounded-2xl border-2 border-sky-100 flex flex-col items-center relative mb-6">
-                    <div className="text-7xl mb-2 drop-shadow-md">{currentStage.emoji}</div>
-                    <div className="font-bold text-sky-900 mb-2 text-xl">{currentStage.name} (Lv.{level})</div>
-                    <div className="w-full bg-gray-200 rounded-full h-4 mb-2 overflow-hidden border border-gray-300">
-                      <div className="bg-blue-500 h-4 rounded-full transition-all duration-500" style={{ width: nextReq === 'MAX' ? '100%' : `${Math.min(100, (exp / nextReq) * 100)}%` }}></div>
+                  <div className="bg-gradient-to-b from-sky-50 to-cyan-100/70 p-6 rounded-2xl border-2 border-cyan-200 flex flex-col items-center relative mb-6">
+                    <div className="text-xs font-bold text-cyan-700 bg-white/80 px-3 py-1 rounded-full border border-cyan-200 mb-2">
+                      進化ステージ {level} / {TOTAL_PINNIPED_COUNT}（{currentStage.species}）
                     </div>
-                    <div className="text-xs font-bold text-gray-500 mb-4">EXP: {exp} / {nextReq}</div>
+                    <div className="text-7xl mb-2 drop-shadow-md select-none">{currentStage.emoji}</div>
+                    <div className="font-bold text-cyan-950 mb-2 text-2xl">{currentStage.name}</div>
+
+                    <div className="w-full bg-white rounded-full h-4 mb-2 overflow-hidden border border-cyan-300">
+                      <div
+                        className={`${isFinalForm ? 'bg-gradient-to-r from-amber-400 to-pink-500' : 'bg-gradient-to-r from-cyan-500 to-blue-600'} h-4 rounded-full transition-all duration-500`}
+                        style={{ width: `${progressPercent}%` }}
+                      ></div>
+                    </div>
+                    <div className="text-xs font-bold text-cyan-800 mb-4">
+                      {isFinalForm
+                        ? `🥚 アザラシーニ誕生まで EXP: ${exp} / ${nextReq}`
+                        : `つぎの進化まで EXP: ${exp} / ${nextReq}`}
+                    </div>
+
+                    {isFinalForm && (
+                      <div className="w-full mb-4 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 shadow-sm animate-fade-in-up">
+                        <p className="text-sm font-bold text-amber-900 mb-2">
+                          👑 最終形態「{currentStage.name}」になったよ！<br/>
+                          シャケをあげるか下のボタンをおすと、元気な「アザラシーニ」を産むよ！
+                        </p>
+                        <button
+                          onClick={() => triggerBirth(items)}
+                          className="w-full bg-gradient-to-r from-pink-500 to-amber-500 hover:from-pink-600 hover:to-amber-600 text-white font-bold py-3 px-6 rounded-xl shadow-md transform transition hover:scale-[1.02]"
+                        >
+                          🍼 アザラシーニを産む！（第{generation + 1}世代へ）
+                        </button>
+                      </div>
+                    )}
                     
                     <div className="flex gap-2 w-full">
                       {Object.keys(SALMON_TYPES).map(key => {
                         const type = SALMON_TYPES[key];
                         const count = items[key] || 0;
                         return (
-                          <button key={key} onClick={() => feedInnuuni(key)} disabled={count === 0} className={`flex-1 py-2 rounded-xl font-bold shadow-sm text-sm border-2 ${count > 0 ? 'bg-white border-blue-300 hover:bg-blue-50' : 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed'} flex flex-col items-center`}>
+                          <button key={key} onClick={() => feedPinniped(key)} disabled={count === 0} className={`flex-1 py-2 rounded-xl font-bold shadow-sm text-sm border-2 ${count > 0 ? 'bg-white border-cyan-300 hover:bg-cyan-50 text-cyan-900' : 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed'} flex flex-col items-center transition`}>
                             <span className="text-xl">{type.emoji}</span>
+                            <span className="text-[11px] mt-0.5">{type.name}</span>
                             <span>{count}個</span>
                           </button>
                         );
                       })}
                     </div>
-                    {feedbackMsg && <p className="text-blue-600 font-bold mt-2 animate-bounce">{feedbackMsg}</p>}
+                    {feedbackMsg && <p className="text-blue-700 font-bold mt-3 animate-bounce">{feedbackMsg}</p>}
                     
                     {helpers.length > 0 && (
-                      <div className="mt-4 p-3 bg-white rounded-xl border border-sky-200 w-full text-left">
-                        <p className="text-xs font-bold text-sky-600 mb-1 flex items-center gap-1"><span>🤝</span> お助けキャラ (ゲームを手伝ってくれるよ！)</p>
-                        <div className="flex flex-wrap gap-1">
+                      <div className="mt-4 p-3 bg-white/90 rounded-xl border border-cyan-200 w-full text-left">
+                        <p className="text-xs font-bold text-cyan-700 mb-1 flex items-center gap-1">
+                          <span>🌊</span> 海のお助け仲間たち ({helpers.length}体・敵や火の玉から守ってくれるよ！)
+                        </p>
+                        <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto custom-scrollbar">
                           {helpers.map(h => (
-                            <span key={h.id} className="text-lg bg-gray-50 p-1 rounded-md border border-gray-100 shadow-sm" title={h.name}>{h.emoji}</span>
+                            <span key={h.id} className="text-sm bg-cyan-50 px-2 py-1 rounded-lg border border-cyan-100 shadow-sm font-bold text-cyan-900" title={h.name}>
+                              {h.emoji} <span className="text-[11px]">{h.name}</span>
+                            </span>
                           ))}
                         </div>
                       </div>
@@ -1287,8 +1631,8 @@
                         </div>
                       </div>
                     ) : (
-                      <div className="mt-4 p-3 bg-gray-100/80 rounded-xl border border-dashed border-gray-300 w-full text-left">
-                        <p className="text-xs font-bold text-gray-500 flex items-center gap-1.5">
+                      <div className="mt-4 p-3 bg-white/70 rounded-xl border border-dashed border-cyan-300 w-full text-left">
+                        <p className="text-xs font-bold text-cyan-800 flex items-center gap-1.5">
                           <span>🔒</span> Lesson 1〜3 をすべてクリアすると、特別なお助けキャラが別枠で登場するよ！
                         </p>
                       </div>
@@ -1300,9 +1644,9 @@
                     <button
                       onClick={() => goToStep('GAME_INTRO')}
                       disabled={!canPlayGame}
-                      className={`flex-1 min-w-[160px] font-bold py-4 rounded-xl shadow-md transition text-lg ${canPlayGame ? 'bg-green-500 hover:bg-green-600 text-white' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}
+                      className={`flex-1 min-w-[160px] font-bold py-4 rounded-xl shadow-md transition text-lg ${canPlayGame ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}
                     >
-                      🎮 ゲームで<br/>コインを集める
+                      🌊 海のゲームで<br/>コインを集める
                       {!canPlayGame && <span className="block text-xs mt-1 text-red-500 font-bold">※レッスンを1つクリアしてね</span>}
                     </button>
                     <button
@@ -1316,6 +1660,67 @@
                 </div>
               </div>
             </div>
+
+            {/* アザラシーニ誕生お祝いモーダル */}
+            {birthCelebration && (
+              <div className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
+                <div className="bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-2xl border-8 border-pink-300 animate-bounce-in">
+                  <div className="text-sm font-bold text-pink-600 bg-pink-50 px-4 py-1 rounded-full inline-block mb-3 border border-pink-200">
+                    🎊 第{birthCelebration.newGeneration}世代 たんじょう！ 🎊
+                  </div>
+                  <h3 className="text-2xl font-extrabold text-cyan-900 mb-4">
+                    あたらしい命が産まれたよ！
+                  </h3>
+                  <div className="flex items-center justify-center gap-3 text-6xl my-6 bg-cyan-50 py-5 rounded-2xl border-2 border-cyan-200">
+                    <span>{birthCelebration.parentEmoji}</span>
+                    <span className="text-3xl">💖➔</span>
+                    <span className="animate-bounce">{birthCelebration.babyEmoji}</span>
+                  </div>
+                  <p className="text-gray-700 font-bold leading-relaxed mb-6">
+                    最終形態の <span className="text-amber-600">{birthCelebration.parentName}</span> が、<br/>
+                    元気な赤ちゃん <span className="text-cyan-700 text-xl">「{birthCelebration.babyName}」</span> を産んだよ！<br/>
+                    <span className="text-xs text-gray-500 block mt-2">
+                      ※{birthCelebration.parentName} も海のお助け仲間になって、コイン集めゲームで助けてくれるよ！
+                    </span>
+                  </p>
+                  <button
+                    onClick={() => setBirthCelebration(null)}
+                    className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold py-4 rounded-2xl text-xl shadow-lg"
+                  >
+                    また大切におせわする！ 🦭
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* 全30種 鰭脚類しんか図鑑モーダル */}
+            {showDexModal && (
+              <div className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
+                <div className="bg-white rounded-3xl p-6 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border-4 border-cyan-300">
+                  <div className="flex justify-between items-center mb-4 pb-3 border-b-2 border-cyan-100">
+                    <h3 className="text-xl md:text-2xl font-extrabold text-cyan-900">
+                      📖 鰭脚類しんか図鑑（全{TOTAL_PINNIPED_COUNT}種）
+                    </h3>
+                    <button onClick={() => setShowDexModal(false)} className="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-4 py-1.5 rounded-full">
+                      ✕ とじる
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 overflow-y-auto pr-1 custom-scrollbar flex-1">
+                    {Object.values(PINNIPED_STAGES).map(st => {
+                      const unlocked = discoveredIds.includes(st.id) || st.id <= level;
+                      return (
+                        <div key={st.id} className={`p-3 rounded-2xl border-2 text-center flex flex-col items-center justify-center ${unlocked ? 'bg-cyan-50/70 border-cyan-200' : 'bg-gray-100 border-gray-200 opacity-65'}`}>
+                          <span className="text-[11px] font-bold text-cyan-700 mb-1">No.{st.id}</span>
+                          <div className="text-4xl mb-1">{unlocked ? st.emoji : '❓'}</div>
+                          <div className="font-bold text-sm text-gray-800">{unlocked ? st.name : '？？？ーニ'}</div>
+                          <div className="text-[11px] text-gray-500 mt-0.5">{unlocked ? st.species : 'まだ見ぬ鰭脚類'}</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* ガチャ＆英単語クイズモーダル */}
             {gachaState && (
@@ -2209,52 +2614,56 @@
       // ==========================================
       else if (step === 'GAME_INTRO') {
         content = (
-          <div className="min-h-screen bg-gray-900 p-4 flex items-center justify-center relative">
+          <div className="min-h-screen bg-cyan-950 p-4 flex items-center justify-center relative">
             <BackButton />
             <HomeButton />
-            <div className="max-w-lg w-full bg-gray-800 rounded-3xl shadow-xl p-8 text-center border-4 border-gray-600">
-              <h2 className="text-3xl font-bold text-white mb-6">コインあつめゲーム！</h2>
-              <div className="bg-gray-700 p-6 rounded-2xl mb-8 border border-gray-600">
-                <div className="text-6xl mb-4 text-center flex justify-center gap-2">
-                  <span>🪙</span><span className="animate-bounce">{currentStage.emoji}</span>
+            <div className="max-w-lg w-full bg-cyan-900 rounded-3xl shadow-2xl p-8 text-center border-4 border-cyan-500/60">
+              <h2 className="text-3xl font-bold text-white mb-6">🌊 海のコインあつめゲーム！</h2>
+              <div className="bg-cyan-950/70 p-6 rounded-2xl mb-8 border border-cyan-700">
+                <div className="text-6xl mb-4 text-center flex justify-center items-center gap-3">
+                  <span>🪸</span>
+                  <span>🪙</span>
+                  <span className="animate-bounce">{currentStage.emoji}</span>
+                  <span>🔥</span>
+                  <span>🐲</span>
                 </div>
-                <p className="text-lg font-bold text-gray-200 leading-relaxed text-left">
-                  <span className="text-teal-400">{currentStage.name}</span> をうごかして コインを集めよう！<br/><br/>
-                  <span className="text-yellow-400">操作:</span> 矢印キー または W,A,S,D（画面の矢印ボタンも使えるよ）<br/>
-                  <span className="text-red-400">注意:</span> 敵(👾)にぶつかると しばらく動けなくなります。<br/><br/>
-                  {helpers.length > 0 && <span className="block text-purple-400 text-sm mb-2 font-bold">✨ お助けキャラが敵を吹き飛ばしてくれます！ ✨</span>}
-                  {hasAllLessonsCleared && <span className="block text-amber-300 text-sm mb-2 font-bold">🦅 全レッスンクリア特典「{SPECIAL_HELPER.name}」が出撃！敵を倒してコインも集めてくれるよ！</span>}
-                  制限時間は <span className="text-white text-xl">15秒</span>！
+                <p className="text-lg font-bold text-cyan-100 leading-relaxed text-left">
+                  海の中を進んで <span className="text-cyan-300">{currentStage.name}</span> とコインを集めよう！<br/><br/>
+                  <span className="text-yellow-300">操作:</span> 矢印キー または W,A,S,D（画面の矢印ボタンも使えるよ）<br/>
+                  <span className="text-orange-400">注意:</span> 敵キャラ(🐲・👾)や、敵が吹く<span className="text-red-400">火の玉(🔥)</span>に当たると しばらく動けなくなるよ！<br/><br/>
+                  {helpers.length > 0 && <span className="block text-emerald-300 text-sm mb-2 font-bold">✨ お助けキャラが敵を追いかけて追い払い、火の玉(🔥)も消してくれるよ！ ✨</span>}
+                  {hasAllLessonsCleared && <span className="block text-amber-300 text-sm mb-2 font-bold">🦅 全レッスンクリア特典「{SPECIAL_HELPER.name}」が出撃！敵や火の玉を消してコインも集めてくれるよ！</span>}
+                  制限時間は <span className="text-white text-2xl">30秒</span>！
                 </p>
               </div>
-              <button onClick={() => goToStep('GAME')} className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-12 rounded-full text-2xl shadow-[0_0_15px_rgba(37,99,235,0.5)] w-full transition transform hover:scale-105 border-2 border-blue-400">スタート！</button>
+              <button onClick={() => goToStep('GAME')} className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-4 px-12 rounded-full text-2xl shadow-[0_0_20px_rgba(6,182,212,0.6)] w-full transition transform hover:scale-105 border-2 border-cyan-300">
+                海へダイブ！（スタート）
+              </button>
             </div>
           </div>
         );
       }
       else if (step === 'GAME') {
         content = (
-          <div className="min-h-screen bg-gray-900 flex flex-col relative touch-none">
+          <div className="fixed inset-0 bg-cyan-950 flex flex-col touch-none overflow-hidden h-screen w-screen">
             <div className="absolute top-4 left-4 z-50">
-              <button onClick={() => { setStep('HOME'); setStepHistory(['HOME']); }} className="bg-gray-800/80 text-white px-5 py-2.5 rounded-full font-bold border-2 border-white/50 backdrop-blur shadow-lg">
-                ✖ やめてホームへ
+              <button onClick={() => { setStep('HOME'); setStepHistory(['HOME']); }} className="bg-cyan-900/85 text-white px-4 py-2 rounded-full font-bold border-2 border-cyan-300/60 backdrop-blur shadow-lg text-sm">
+                ◀ ホーム
               </button>
             </div>
-            <div className="flex-1 w-full flex items-center justify-center">
-              <ThreeCoinGame playerEmoji={currentStage.emoji} helpers={helpers} specialHelper={hasAllLessonsCleared ? SPECIAL_HELPER : null} onFinish={(coins) => {
-                saveProgress(totalCoins + coins, items, level, exp, helpers);
-                setCanPlayGame(false);
-                showNotice(`ゲーム終了！ 🪙 ${coins} コインゲットしたよ！`);
-                setStep('HOME');
-                setStepHistory(['HOME']);
-              }} />
-            </div>
+            <ThreeCoinGame playerEmoji={currentStage.emoji} helpers={helpers} specialHelper={hasAllLessonsCleared ? SPECIAL_HELPER : null} onFinish={(coins) => {
+              saveProgress(totalCoins + coins, items, level, exp, helpers);
+              setCanPlayGame(false);
+              showNotice(`ゲーム終了！ 🪙 ${coins} コインゲットしたよ！`);
+              setStep('HOME');
+              setStepHistory(['HOME']);
+            }} />
           </div>
         );
       }
 
       return (
-        <div className="min-h-screen relative">
+        <div className={`relative ${step === 'GAME' ? 'h-screen w-screen overflow-hidden' : 'min-h-screen'}`}>
           {/* 通知バナー */}
           {noticeBanner && (
             <div className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900 text-white font-bold px-6 py-3 rounded-full shadow-2xl border-2 border-amber-400 animate-bounce-in text-sm md:text-base">
